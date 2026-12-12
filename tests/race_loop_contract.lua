@@ -1,0 +1,17 @@
+local function read(path)
+  local f=assert(io.open(path,'r'));local v=f:read('*a');f:close();return v
+end
+local src=read('racing/client.lua')
+assert(src:find("settings.GPSMode", 1, true))
+assert(src:find("SetBlipRoute(blip,true)", 1, true))
+assert(src:find("SetNewWaypoint(node.coords.x,node.coords.y)", 1, true))
+assert(src:find("RegisterCommand('wfracepoint'", 1, true))
+assert(src:find("RegisterCommand('wfraceexport'", 1, true))
+assert(src:find("hsc_winterfest:racing:navigate", 1, true))
+local core=read('core/client.lua')
+assert(not core:find("waypoint(response.waypoint", 1, true))
+local ui=read('ui/client.lua')
+assert(ui:find("WinterfestRacingNavigate()", 1, true))
+local server=read('core/server.lua')
+assert(server:find("nearby(src, node.coords, moduleName)", 1, true))
+print('PASS Race loop GPS ownership + recorder contracts')
